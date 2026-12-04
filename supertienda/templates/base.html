@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Supertienda{% endblock %}</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans (URLs corregidas) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS & Iconos (URLs completas corregidas) -->
+  
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+
+    
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Barra de navegación blanca y minimalista -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top py-3">
+        <div class="container">
+
+            <a class="navbar-brand" href="{% url 'inicio' %}">
+            <img src="{% static 'img/supertienda.jpg' %}" alt="Logo Supertienda" class="logo-img">
+            <span>Supertienda</span>
+            </a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-lg-3">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'inicio' %}">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'catalogo' %}">Catálogo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'lista_comentarios' %}">Comentarios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'nuevo_comentario' %}">Escribir Comentario</a></li>
+                </ul>
+                <a href="/admin/" class="btn btn-outline-success rounded-pill px-4 fw-semibold btn-sm">
+                    <i class="bi bi-shield-lock me-1"></i> Panel Admin
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="container my-5 flex-grow-1">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Pie de página sobrio -->
+    <footer class="bg-white border-top py-4 mt-auto">
+        <div class="container text-center text-muted small">
+            <p class="mb-0 fw-medium">&copy; 2026 Supertienda. Calidad y frescura todos los días.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS (URL completa corregida) -->
+    
+</body>
+</html>

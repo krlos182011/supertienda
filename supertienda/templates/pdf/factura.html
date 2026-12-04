@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if es_factura %}Factura{% else %}Reporte de Ventas{% endif %}</title>
+    <style>
+        @page {
+            size: letter;
+            margin: 1.5cm;
+        }
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+            font-size: 12px;
+            color: #333333;
+        }
+        .header {
+            border-bottom: 2px solid #059669;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .empresa-nombre {
+            font-size: 20px;
+            font-weight: bold;
+            color: #059669;
+            margin: 0;
+        }
+        .info-box {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+        table.productos {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+        table.productos th {
+            background-color: #059669;
+            color: #ffffff;
+            padding: 7px;
+            text-align: left;
+            font-size: 11px;
+        }
+        table.productos td {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 7px;
+        }
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+        .total-box {
+            text-align: right;
+            font-size: 14px;
+            font-weight: bold;
+            color: #064e3b;
+            background-color: #ecfdf5;
+            padding: 8px;
+            border: 1px solid #a7f3d0;
+        }
+        .salto-pagina {
+            page-break-after: always;
+        }
+    </style>
+</head>
+<body>
+
+    {% for venta in ventas %}
+    <div class="{% if not forloop.last %}salto-pagina{% endif %}">
+        
+        <div class="header">
+            <table style="width: 100%;">
+                <tr>
+                    <td>
+                        <p class="empresa-nombre">SUPERTIENDA</p>
+                        <span>Calidad y frescura todos los días</span>
+                    </td>
+                    <td class="text-right">
+                        <strong style="font-size: 16px;">
+                            {% if es_factura %}FACTURA{% else %}COMPROBANTE{% endif %} N.° {{ venta.id }}
+                        </strong><br>
+                        <span>Fecha: {{ venta.fecha_hora|date:"d/m/Y h:i A" }}</span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="info-box">
+            <strong>Cliente:</strong> {{ venta.cliente|default:"Consumidor Final" }}<br>
+            <strong>Atendido por:</strong> {{ venta.vendedor|default:"Caja General" }}
+        </div>
+
+        <table class="productos">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th class="text-center">Cantidad</th>
+                    <th class="text-right">Precio Unitario</th>
+                    <th class="text-right">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in venta.detalles.all %}
+                <tr>
+                    <td>{{ item.producto }}</td>
+                    <td class="text-center">{{ item.cantidad }}</td>
+                    <td class="text-right">Q {{ item.precio_actual }}</td>
+                    <td class="text-right">Q {{ item.subtotal }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center">Esta venta no tiene productos registrados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="total-box">
+            TOTAL VENTA: Q {{ venta.total }}
+        </div>
+
+    </div>
+    {% endfor %}
+
+</body>
+</html>

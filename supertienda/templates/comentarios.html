@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Comentarios - Supertienda{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">Comentarios de Clientes</h2>
+    <a href="{% url 'nuevo_comentario' %}" class="btn btn-primary">Escribir un comentario</a>
+</div>
+
+<div class="row g-3">
+    {% for comentario in comentarios %}
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="card-title mb-0 text-primary">
+                        {{ comentario.nombre|default:"Cliente Anónimo" }}
+                    </h5>
+                    <small class="text-muted">{{ comentario.fecha|date:"d/m/Y H:i" }}</small>
+                </div>
+                <p class="card-text">{{ comentario.contenido }}</p>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-secondary">Aún no hay comentarios. ¡Sé el primero en opinar!</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
