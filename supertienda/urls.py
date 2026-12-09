@@ -17,6 +17,7 @@ urlpatterns = [
     path('comentarios/nuevo/', views.nuevo_comentario, name='nuevo_comentario'),
     path('api/precio-producto/<int:producto_id>/', obtener_precio_producto, name='obtener_precio_producto'),
     re_path(r'^media/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT}),
+    
 
 ]
 
